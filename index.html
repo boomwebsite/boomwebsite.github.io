@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOOM - Proyecto Multimedia Interactivo</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+</head>
+<body>
+
+    <header id="app-header">
+        <div class="main-bar">
+            <h1 class="logo">BOOM</h1>
+            <div class="interface-icons">
+                
+                <span class="icon" title="Play/Pausa" data-icon="play-pause">
+                    <i class="fas fa-play"></i> 
+                </span> 
+                
+                <span class="icon" title="Activar/Desactivar Sonido" data-icon="sound">
+                    <i class="fas fa-volume-mute"></i> 
+                </span> 
+                
+                <span class="icon" title="Maximizar" data-icon="maximize">
+                    <i class="fas fa-expand"></i>
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <nav id="sidebar">
+        <div class="menu-box">
+            <button class="menu-button" data-view="home">ENTORNO ANIMADO</button>
+            <button class="menu-button" data-view="historia">HISTORIA</button>
+            <button class="menu-button" data-view="juegos">JUEGO</button>
+            <button class="menu-button" data-view="entorno">ENTORNO</button>
+        </div>
+    </nav>
+
+    <main id="app-content">
+
+        <section id="view-home" class="app-view active">
+            <div class="animated-scene">
+                <video id="intro-video" src="intro.mp4" loop style="width: 80%" muted>
+                     Tu navegador no soporta el tag de video.
+                </video> 
+            </div>
+        </section>
+
+        <section id="view-historia" class="app-view">
+            <h2 class="section-title">HISTORIA</h2>
+            <div class="content-grid">
+                <div class="text-column bg-secondary">
+                    <p class="content-text">Un volcán es una abertura o grieta en la corteza terrestre, o la de cualquier otro planeta o cuerpo celeste, a través de la cual la roca fundida (magma), ceniza y gases calientes ascienden desde el interior y son expulsados a la superficie.</p>
+                    <br><p>La estructura más común de un volcán es una montaña o colina con forma de cono, formada por la acumulación de material expulsado (lava, ceniza) alrededor de la chimenea o conducto principal.
+                    <br><br>Magma: Roca fundida que se encuentra bajo la superficie terrestre.
+                    <br><br>Lava: Magma que ha ascendido y fluido sobre la superficie.</p>
+                </div>
+                <div class="image-column">
+                    <center><img src="volcan.png"></center>
+                </div>
+            </div><br>
+            <div class="footer-bar">
+                <button class="action-button primary" data-view="juegos">ACTIVIDAD →</button>
+            </div>
+        </section>
+
+        <div id="view-entorno" class="app-view">
+    
+    <header class="view-header">
+        <h1>La desinformación</h1>
+        <p>Aprende a identificar amenazas y a proteger tu información en línea.</p>
+    </header>
+
+    <div class="entorno-navigation-controls">
+        <button id="entorno-prev-btn" disabled>← Anterior</button>
+        <span id="entorno-page-display">BLOQUE 1/3</span>
+        <button id="entorno-next-btn">Siguiente →</button>
+    </div>
+
+    <div class="entorno-blocks-container">
+        
+        <div id="entorno-block-1" class="entorno-block">
+            <h3>1. ¿Qué es la Desinformación?</h3>
+            <div class="block-content">
+                <p>La desinformación, busca manipular tu percepción de la realidad. Se propaga rápidamente, especialmente en situaciones de crisis o pánico, utilizando canales no oficiales.</p>
+                <p class="note">Recuerda: La clave es siempre verificar la fuente. Solo confía en alertas emitidas por organismos de seguridad, meteorología o fuentes gubernamentales oficiales.</p>
+                
+            </div>
+        </div>
+
+        <div id="entorno-block-2" class="entorno-block" data-completed="">
+            <h3>2. ¡Actividad! Detecta la Alerta Falsa</h3>
+            <div class="block-content activity-area">
+                <p>Haz clic en la única fuente que representa una alerta oficial y confiable en una situación de emergencia:</p>
+                
+                <br><div class="entorno-interactive-target" data-type="false">
+                    <div class="placeholder-content">
+                        <h4>🔴 GRUPO DE WHATSAPP: "¡ALERTA MÁXIMA!"</h4>
+                        <p>Mensaje viral: "Mi primo en la policía dice que evacúen ahora mismo, no esperen a la sirena oficial. ¡Pásalo rápido!"</p>
+                    </div>
+                </div>
+
+               <br><div class="entorno-interactive-target" data-type="true">
+                    <div class="placeholder-content">
+                        <h4>🟡 ALERTA OFICIAL DE LA AGENCIA DE GOBIERNO</h4>
+                        <p>Notificación push con firma digital: "Se activa el protocolo de emergencia nivel 2. Siga las instrucciones específicas del canal oficial."</p>
+                    </div>
+                </div>
+
+                <br><div class="entorno-interactive-target" data-type="false">
+                    <div class="placeholder-content">
+                        <h4>🔵 PUBLICACIÓN DE FACEBOOK: "El Tío Pepe"</h4>
+                        <p>Post: "Dicen que el agua ya no es potable. Yo vi un video en TikTok que lo prueba. Compártelo para que todos sepan."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="entorno-block-3" class="entorno-block">
+            <h3>3. Tres Pasos para la Verificación</h3>
+            <div class="block-content">
+                <ol>
+                    <li>Fuente: ¿Quién lo dice? ¿Es un canal oficial de gobierno, policía o defensa civil?</li>
+                    <li>Fecha y Contexto: ¿Es una noticia antigua reutilizada? ¿El contexto aplica a tu ubicación actual?</li>
+                    <li>Medios de Verificación: Consulta sitios web oficiales o herramientas de verificación de datos reconocidas.</li>
+                </ol>
+                <br><button class="action-button" data-view="home">Volver al Inicio</button>
+            </div>
+        </div>
+        
+    </div>
+</div>
+        <section id="view-juegos" class="app-view">
+            <h2 class="section-title">¡Prepara tu Mochila BOOM!</h2>
+            <div class="game-layout">
+                <div class="inventory-panel bg-menu-box">
+                    <h3>INVENTARIO (ARRÁSTRAME)</h3>
+                    <div class="items-container">
+                        <div class="item draggable" data-item="agua">💧 AGUA</div>
+                        <div class="item draggable" data-item="linterna">🔦 LINTERNA</div>
+                        <div class="item draggable" data-item="radio">📻 RADIO</div>
+                        <div class="item draggable" data-item="comida">🥫 COMIDA</div>
+                    </div>
+                </div>
+                <div class="backpack-panel bg-menu-box">
+                    <h3>MOCHILA DE EMERGENCIA Y PLAN BÁSICO</h3>
+                    <div class="drop-zone" id="drop-zone">
+                        ÁREA DROP ZONE <br> ÍTEMS: <span id="item-count">0</span>/4
+                    </div>
+                    <br>
+                    <button class="action-button warning" id="plan-ready-btn">¡PLAN LISTO!</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
